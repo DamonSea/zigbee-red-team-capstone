@@ -10,6 +10,8 @@ Open the .grc in GNU Radio Companion 3.10 to view or run it.
 
 ## PHY jammer
 
-The jammer is a Fast Noise Source generating Gaussian noise straight into the PlutoSDR Sink, tuned to the target channel at 2.475 GHz. Running two of these from separate SDRs placed at the router produced the 82 percent throughput drop.
+`jammer.grc` is a Fast Noise Source generating Gaussian noise straight into the PlutoSDR Sink, tuned to the target channel at 2.475 GHz. Running two of these from separate SDRs placed at the router produced the 82 percent throughput drop.
 
 ![PHY jammer flow graph](jammer_flowgraph.png)
+
+Open the .grc in GNU Radio Companion 3.10 to view or run it.
