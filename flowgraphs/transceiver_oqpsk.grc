@@ -1,0 +1,637 @@
+options:
+  parameters:
+    author: ''
+    catch_exceptions: 'True'
+    category: Custom
+    cmake_opt: ''
+    comment: ''
+    copyright: ''
+    description: ''
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: qt_gui
+    hier_block_src_path: '.:'
+    id: transceiver_OQPSK
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: '1'
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: prompt
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: IEEE 802.15.4 Transceiver using OQPSK PHY
+    window_size: (1000,1000)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [72, 20.0]
+    rotation: 0
+    state: enabled
+
+blocks:
+- name: first
+  id: variable
+  parameters:
+    comment: ''
+    value: '''pmt.cons(pmt.dict_add(pmt.make_dict(), pmt.string_to_symbol("packet_len"),
+      pmt.from_long(127)), pmt.init_u8vector(127, [0x61, 0x88, 0x'''
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1456, 84.0]
+    rotation: 0
+    state: enabled
+- name: freq
+  id: variable_qtgui_chooser
+  parameters:
+    comment: ''
+    gui_hint: ''
+    label: Channel
+    label0: ''
+    label1: ''
+    label2: ''
+    label3: ''
+    label4: ''
+    labels: '[str(i) for i in range(11, 27)]'
+    num_opts: '0'
+    option0: '0'
+    option1: '1'
+    option2: '2'
+    option3: '3'
+    option4: '4'
+    options: '[1000000 * (2400 + 5 * (i - 10)) for i in range(11, 27)]'
+    orient: Qt.QVBoxLayout
+    type: real
+    value: '2475000000'
+    widget: combo_box
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1120, 16.0]
+    rotation: 0
+    state: enabled
+- name: rest
+  id: variable
+  parameters:
+    comment: ''
+    value: ''']))'''
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1456, 164.0]
+    rotation: 0
+    state: enabled
+- name: rx_gain
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: ''
+    label: ''
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '0'
+    step: '0.01'
+    stop: '1'
+    value: '0.75'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [976, 8.0]
+    rotation: 0
+    state: enabled
+- name: samp_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: '4000000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1456, 4.0]
+    rotation: 0
+    state: enabled
+- name: tx_gain
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: ''
+    label: ''
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '0'
+    step: '0.01'
+    stop: '1'
+    value: '0.75'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [832, 8.0]
+    rotation: 0
+    state: enabled
+- name: blocks_file_sink_0
+  id: blocks_file_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    append: 'False'
+    comment: ''
+    file: sensor.pcap
+    type: byte
+    unbuffered: 'True'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [920, 348.0]
+    rotation: 0
+    state: enabled
+- name: blocks_message_strobe_0_1_0
+  id: blocks_message_strobe
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    msg: '   pmt.cons(pmt.dict_add(pmt.make_dict(), pmt.string_to_symbol("packet_len"),
+      pmt.from_long(37)), pmt.init_u8vector(37, [0x61, 0x88, 0x01, 0x51, 0x3E, 0xFF,
+      0xFF, 0x34, 0x12, 0x08, 0x00, 0x00, 0x00, 0x34, 0x12, 0x0E, 0x01, 0x00, 0x34,
+      0x12, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x48, 0x65,
+      0x6C, 0x6C, 0x6F, 0x41, 0x69]))
+
+      '
+    period: '5'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [56, 452.0]
+    rotation: 0
+    state: disabled
+- name: blocks_message_strobe_0_1_0_0
+  id: blocks_message_strobe
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    msg: pmt.PMT_T
+    period: '100'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [88, 220.0]
+    rotation: 0
+    state: enabled
+- name: blocks_tagged_stream_align_0
+  id: blocks_tagged_stream_align
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    lengthtagname: packet_len
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1152, 384.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_0
+  id: epy_block
+  parameters:
+    _source_code: "import pmt\nfrom gnuradio import gr\n\ndef crc16_kermit(data):\n\
+      \    crc = 0\n    for b in data:\n        crc ^= b\n        for _ in range(8):\n\
+      \            crc = (crc >> 1) ^ 0x8408 if crc & 1 else crc >> 1\n    return\
+      \ crc\n\nclass blk(gr.basic_block):\n    def __init__(self, first='', counter='seq',\
+      \ between='', rest='', start_seq=0):\n        gr.basic_block.__init__(self,\
+      \ name=\"Seq Strobe\",\n                                in_sig=None, out_sig=None)\n\
+      \        self.first = str(first)\n        self.counter = str(counter)\n    \
+      \    self.between = str(between)\n        self.rest = str(rest)\n        self.seq\
+      \ = int(start_seq)\n        self.message_port_register_in(pmt.intern(\"trigger\"\
+      ))\n        self.message_port_register_out(pmt.intern(\"out\"))\n        self.set_msg_handler(pmt.intern(\"\
+      trigger\"), self.handle_msg)\n\n    def handle_msg(self, msg):\n        num\
+      \ = eval(self.counter, {\"pmt\": pmt}, {\"seq\": self.seq})\n        head =\
+      \ self.first + str(num) + self.between\n\n        # pull out the byte list so\
+      \ far and compute the FCS over it\n        body = eval(head[head.index('['):]\
+      \ + ']')\n        crc = crc16_kermit(body)\n        fcs = '0x%02X, 0x%02X' %\
+      \ (crc & 0xFF, crc >> 8)\n\n        code = head + fcs + self.rest\n        packet\
+      \ = eval(code, {\"pmt\": pmt})\n        self.seq += 1\n        self.message_port_pub(pmt.intern(\"\
+      out\"), packet)"
+    affinity: ''
+    alias: ''
+    between: ''', 0x51, 0x3E, 0x00, 0x00, 0x34, 0x12, 0x08, 0x00, 0x00, 0x00, 0x34,
+      0x12, 0x0E, 0x01, 0x00, 0x34, 0x12, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00,
+      0x00, 0x00, 0x01, 0x48, 0x65, 0x6C, 0x6C, 0x6F, 0x00, 0x00, 0x00, 0x00, 0x00,
+      0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+      0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+      0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+      0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+      0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+      0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+      0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,'''
+    comment: ''
+    counter: '''"%02X" % (seq % 256)'''
+    first: first
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    rest: rest
+    start_seq: '0'
+  states:
+    _io_cache: ('Seq Strobe', 'blk', [('first', "''"), ('counter', "'seq'"), ('between',
+      "''"), ('rest', "''"), ('start_seq', '0')], [('trigger', 'message', 1)], [('out',
+      'message', 1)], '', ['between', 'counter', 'first', 'rest'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [56, 304.0]
+    rotation: 0
+    state: enabled
+- name: foo_packet_pad2_0
+  id: foo_packet_pad2
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    debug: 'True'
+    delay: 'False'
+    delay_sec: '0.001'
+    maxoutbuf: '0'
+    minoutbuf: 2**16
+    pad_front: '1000'
+    pad_tail: '1000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [440, 600.0]
+    rotation: 180
+    state: disabled
+- name: foo_wireshark_connector_0
+  id: foo_wireshark_connector
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    debug: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    tech: '195'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [720, 260.0]
+    rotation: 0
+    state: enabled
+- name: freq_xlating_fir_filter_xxx_0
+  id: freq_xlating_fir_filter_xxx
+  parameters:
+    affinity: ''
+    alias: ''
+    center_freq: -5e6
+    comment: ''
+    decim: '1'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samp_rate: samp_rate
+    taps: '[1]'
+    type: ccc
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1104, 516.0]
+    rotation: 0
+    state: disabled
+- name: ieee802_15_4_mac_0
+  id: ieee802_15_4_mac
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    debug: 'True'
+    dst: '0x0000'
+    dst_pan: '0x0E02'
+    fcf: '34913'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    seq_nr: '0'
+    src: '0x1111'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [400, 368.0]
+    rotation: 180
+    state: disabled
+- name: ieee802_15_4_oqpsk_phy_0
+  id: ieee802_15_4_oqpsk_phy
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [400, 520.0]
+    rotation: 0
+    state: enabled
+- name: ieee802_15_4_preamble_tagger_cc_0
+  id: ieee802_15_4_preamble_tagger_cc
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    len_preamble: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1512, 256.0]
+    rotation: 0
+    state: disabled
+- name: ieee802_15_4_rime_stack_0
+  id: ieee802_15_4_rime_stack
+  parameters:
+    affinity: ''
+    alias: ''
+    bc_channels: '[129]'
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    rime_add: '[23,42]'
+    ruc_channels: '[132]'
+    uc_channels: '[131]'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [408, 216.0]
+    rotation: 0
+    state: disabled
+- name: iio_pluto_sink_0
+  id: iio_pluto_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    attenuation1: '5'
+    bandwidth: '4000000'
+    buffer_size: '5512'
+    comment: ''
+    cyclic: 'False'
+    filter: ''
+    filter_source: '''Auto'''
+    fpass: '0'
+    frequency: '2475000000'
+    fstop: '0'
+    len_tag_key: packet_len
+    samplerate: samp_rate
+    type: fc32
+    uri: ip:pluto.local
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1432, 364.0]
+    rotation: 0
+    state: enabled
+- name: iio_pluto_sink_0_0
+  id: iio_pluto_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    attenuation1: '5'
+    bandwidth: '4000000'
+    buffer_size: '5512'
+    comment: ''
+    cyclic: 'False'
+    filter: ''
+    filter_source: '''Auto'''
+    fpass: '0'
+    frequency: '2475000000'
+    fstop: '0'
+    len_tag_key: packet_len
+    samplerate: samp_rate
+    type: fc32
+    uri: ip:pluto.local
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1432, 564.0]
+    rotation: 0
+    state: disabled
+- name: iio_pluto_source_0
+  id: iio_pluto_source
+  parameters:
+    affinity: ''
+    alias: ''
+    bandwidth: '20000000'
+    bbdc: 'True'
+    buffer_size: '5512'
+    comment: ''
+    filter: ''
+    filter_source: '''Auto'''
+    fpass: '0'
+    frequency: freq
+    fstop: '0'
+    gain1: '''slow_attack'''
+    len_tag_key: packet_len
+    manual_gain1: '64'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    quadrature: 'True'
+    rfdc: 'True'
+    samplerate: samp_rate
+    type: fc32
+    uri: ip:pluto.local
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [56, 600.0]
+    rotation: 0
+    state: true
+- name: network_socket_pdu_0
+  id: network_socket_pdu
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    host: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    mtu: '10000'
+    port: '52002'
+    tcp_no_delay: 'False'
+    type: UDP_CLIENT
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [408, 84.0]
+    rotation: 180
+    state: true
+- name: note_0
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: This is for loopback testing. Disable this block an enable the USRP blocks
+      for over-the-air transmission.
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [408, 736.0]
+    rotation: 0
+    state: enabled
+- name: note_1
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: 'you can connect to the Socket PDU with: ''nc -u localhost 52002'''
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [392, 32.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_freq_sink_x_0
+  id: qtgui_freq_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    average: '1.0'
+    axislabels: 'True'
+    bw: 16e6
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    ctrlpanel: 'False'
+    fc: '0'
+    fftsize: '1024'
+    freqhalf: 'True'
+    grid: 'False'
+    gui_hint: ''
+    label: Relative Gain
+    label1: ''
+    label10: ''
+    label2: ''
+    label3: ''
+    label4: ''
+    label5: ''
+    label6: ''
+    label7: ''
+    label8: ''
+    label9: ''
+    legend: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: '""'
+    nconnections: '1'
+    norm_window: 'False'
+    showports: 'True'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_tag: '""'
+    type: complex
+    units: dB
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    wintype: window.WIN_BLACKMAN_hARRIS
+    ymax: '10'
+    ymin: '-140'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [872, 600.0]
+    rotation: 0
+    state: enabled
+
+connections:
+- [blocks_message_strobe_0_1_0, strobe, ieee802_15_4_oqpsk_phy_0, txin]
+- [blocks_message_strobe_0_1_0_0, strobe, epy_block_0, trigger]
+- [blocks_tagged_stream_align_0, '0', iio_pluto_sink_0, '0']
+- [blocks_tagged_stream_align_0, '0', iio_pluto_sink_0_0, '0']
+- [epy_block_0, out, ieee802_15_4_oqpsk_phy_0, txin]
+- [foo_packet_pad2_0, '0', ieee802_15_4_oqpsk_phy_0, '0']
+- [foo_wireshark_connector_0, '0', blocks_file_sink_0, '0']
+- [freq_xlating_fir_filter_xxx_0, '0', iio_pluto_sink_0, '0']
+- [ieee802_15_4_mac_0, app out, ieee802_15_4_rime_stack_0, fromMAC]
+- [ieee802_15_4_mac_0, pdu out, ieee802_15_4_oqpsk_phy_0, txin]
+- [ieee802_15_4_oqpsk_phy_0, '0', blocks_tagged_stream_align_0, '0']
+- [ieee802_15_4_oqpsk_phy_0, '0', freq_xlating_fir_filter_xxx_0, '0']
+- [ieee802_15_4_oqpsk_phy_0, '0', qtgui_freq_sink_x_0, '0']
+- [ieee802_15_4_oqpsk_phy_0, rxout, foo_wireshark_connector_0, in]
+- [ieee802_15_4_oqpsk_phy_0, rxout, ieee802_15_4_mac_0, pdu in]
+- [ieee802_15_4_oqpsk_phy_0, rxout, ieee802_15_4_oqpsk_phy_0, txin]
+- [ieee802_15_4_rime_stack_0, bcout, foo_wireshark_connector_0, in]
+- [ieee802_15_4_rime_stack_0, bcout, network_socket_pdu_0, pdus]
+- [ieee802_15_4_rime_stack_0, toMAC, ieee802_15_4_mac_0, app in]
+- [iio_pluto_source_0, '0', ieee802_15_4_oqpsk_phy_0, '0']
+- [network_socket_pdu_0, pdus, ieee802_15_4_rime_stack_0, bcin]
+- [network_socket_pdu_0, pdus, network_socket_pdu_0, pdus]
+
+metadata:
+  file_format: 1
+  grc_version: 3.10.12.0
